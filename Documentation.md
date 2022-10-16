@@ -111,3 +111,34 @@ Result:
     "Status": "Ok"
 }
 ```
+
+## Server
+
+### Get Server
+
+Path: `/server`
+
+Type: `GET`
+
+Body: uuid, token
+
+```
+var servers = [];
+                for (var i = 0; i < users[0].servers.length; i++) {
+
+                    var server = await conn.collection('servers').find({ usid: users[0].servers[i] },
+                        {projection: {messages: 0}}).limit(1).toArray();
+
+                    servers.push(server[0]);
+
+                }
+                res.json({"Status": "Ok", "servers": servers});
+```
+
+Result:
+
+```
+{
+    "Status": "Ok"
+}
+```
