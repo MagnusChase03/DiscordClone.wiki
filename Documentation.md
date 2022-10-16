@@ -56,6 +56,39 @@ Result:
 }
 ```
 
+### Delete User
+
+Path: `/user/delete`
+
+Type: `POST`
+
+Body: uuid, password, token
+
+```
+for (var i = 0; i < users[0].servers.length; i++) {
+
+    await conn.collection('servers').updateOne({ usid: users[0].servers[i] }, {
+        $pull: {
+            users: parseInt(uuid)
+        }
+    });
+
+}
+
+await conn.collection('users').deleteOne({ uuid: parseInt(uuid), password: password});
+userTokens.getTokens().delete(token);
+
+res.json({"Status": "Ok"});
+```
+
+Result:
+
+```
+{
+    "Status": "Ok",
+}
+```
+
 ### Login
 
 Path: `/user/login`
