@@ -180,3 +180,60 @@ Result:
     "Stauts": "Ok"
 }
 ```
+
+### Invite to server
+
+Path: `/server/invite`
+
+Type: `POST`
+
+Body: uuid, token, usid
+
+```
+var conn = db.getDB();
+var inviteServer = await conn.collection('servers').find({usid: parseInt(req.body.usid)}).limit(1).toArray();
+
+if (inviteServer[0].owner == user) {
+
+    var token = serverTokens.generateToken();
+    serverTokens.getTokens().set(token, inviteServer[0].usid);
+
+    res.json({ "Stauts": "Ok", "token": token});
+}
+```
+
+Result:
+
+```
+{
+    "Stauts": "Ok",
+    "token": "345f8bb2368e3eb139"
+}
+```
+
+### Join a server
+
+Path: `/server/join`
+
+Type: `POST`
+
+Body: uuid, token, serverToken
+
+```
+var conn = db.getDB();
+
+await conn.collection('servers').updateOne({ usid: serverUsid }, {$push: {users: user}});
+await conn.collection('users').updateOne({ uuid: user }, { $push: { servers: serverUsid } });
+
+serverTokens.getTokens().delete(req.body.serverToken);
+
+res.json({"Status": "Ok"});
+```
+
+Result:
+
+```
+{
+    "Status": "Ok"
+}
+```
