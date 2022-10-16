@@ -40,12 +40,12 @@ Body: email, username, password
 
 ```
 conn.collection('users').insertOne({ 
-            uuid: lastUser[0].uuid + 1, 
-            email: req.body.email,
-            username: req.body.username, 
-            password: req.body.password,
-            servers: []
-        });
+    uuid: lastUser[0].uuid + 1, 
+    email: req.body.email,
+    username: req.body.username, 
+    password: req.body.password,
+    servers: []
+});
 ```
 
 Result:
@@ -66,16 +66,16 @@ Body: username, password
 
 ```
 var conn = db.getDB();
-        var users = await conn.collection('users').find({username: username, password: password}).limit(1).toArray();
+var users = await conn.collection('users').find({username: username, password: password}).limit(1).toArray();
 
-        if (users.length > 0) {
+if (users.length > 0) {
 
-            var token = userTokens.generateToken();
-            userTokens.getTokens().set(token, users[0].uuid);
+    var token = userTokens.generateToken();
+    userTokens.getTokens().set(token, users[0].uuid);
 
-            res.json({ "Status": "Ok", "token": token});
+    res.json({ "Status": "Ok", "token": token});
 
-        }
+}
 ```
 
 Result:
@@ -98,10 +98,10 @@ Body: uuid, password
 ```
 if (userTokens.getTokens().get(token) == parseInt(uuid)) {
 
-            userTokens.getTokens().delete(token);
-            res.json({"Status": "Ok"})
+    userTokens.getTokens().delete(token);
+    res.json({"Status": "Ok"})
 
-        }
+}
 ```
 
 Result:
@@ -164,12 +164,12 @@ Body: uuid, token, name
 
 ```
 conn.collection('servers').insertOne({
-                    usid: lastServer[0].usid + 1,
-                    name: req.body.name,
-                    owner: user,
-                    users: [user],
-                    messages: []
-                });
+    usid: lastServer[0].usid + 1,
+    name: req.body.name,
+     owner: user,
+     users: [user],
+     messages: []
+});
 res.json({ "Stauts": "Ok" });
 ```
 
@@ -248,27 +248,27 @@ Headers: uuid, token, usid, num(amount you want), oldest(umid)
 
 ```
 var messages = []
-                        var start = servers[0].messages.length - 1;
-                        var limit = 20;
-                        if (req.headers.num != null) {
+var start = servers[0].messages.length - 1;
+var limit = 20;
+if (req.headers.num != null) {
 
-                            limit = req.headers.num;
+    limit = req.headers.num;
 
-                        }
+}
 
-                        if (req.headers.oldest != null) {
+if (req.headers.oldest != null) {
 
-                            start = req.headers.oldest;
+    start = req.headers.oldest;
 
-                        }
+}
 
-                        for (var i = start; i > start - limit && i >= 0; i--) {
+for (var i = start; i > start - limit && i >= 0; i--) {
 
-                            messages.push(servers[0].messages[i]);
+    messages.push(servers[0].messages[i]);
 
-                        }
+}
 
-                        res.json({ "Status": "Ok", "messages": messages });
+res.json({ "Status": "Ok", "messages": messages });
 ```
 
 Result:
