@@ -214,6 +214,37 @@ Result:
 }
 ```
 
+### Delete Server
+
+Path: `/server/delete`
+
+Type: `POST`
+
+Body: uuid, password, token, usid
+
+```
+for (var i = 0; i < servers[0].users.length; i++) {
+
+    await conn.collection('user').updateOne({ uuid: servers[0].users[i] }, {
+        $pull: {
+            servers: parseInt(usid)
+        }
+    });
+}
+
+await conn.collection('servers').deleteOne({ usid: parseInt(usid)});
+
+res.json({"Status": "Ok"});
+```
+
+Result:
+
+```
+{
+    "Status": "Ok",
+}
+```
+
 ### Invite to server
 
 Path: `/server/invite`
