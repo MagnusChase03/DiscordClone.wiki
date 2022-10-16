@@ -120,7 +120,7 @@ Path: `/server`
 
 Type: `GET`
 
-Body: uuid, token
+Headers: uuid, token
 
 ```
 var servers = [];
@@ -228,6 +228,93 @@ await conn.collection('users').updateOne({ uuid: user }, { $push: { servers: ser
 serverTokens.getTokens().delete(req.body.serverToken);
 
 res.json({"Status": "Ok"});
+```
+
+Result:
+
+```
+{
+    "Status": "Ok"
+}
+```
+
+### Get Messages
+
+Path: `/server/message`
+
+Type: `GET`
+
+Headers: uuid, token, usid, num(amount you want), oldest(umid)
+
+```
+var messages = []
+                        var start = servers[0].messages.length - 1;
+                        var limit = 20;
+                        if (req.headers.num != null) {
+
+                            limit = req.headers.num;
+
+                        }
+
+                        if (req.headers.oldest != null) {
+
+                            start = req.headers.oldest;
+
+                        }
+
+                        for (var i = start; i > start - limit && i >= 0; i--) {
+
+                            messages.push(servers[0].messages[i]);
+
+                        }
+
+                        res.json({ "Status": "Ok", "messages": messages });
+```
+
+Result:
+
+```
+{
+    "Status": "Ok",
+    "messages": [
+        {
+            "umid": 1,
+            "date": 1665863403407,
+            "user": 0,
+            "content": "Hi there"
+        },
+        {
+            "umid": 0,
+            "user": 0,
+            "date": 1665776198931,
+            "content": "Hello World!"
+        }
+    ]
+}
+```
+
+### Send Messages
+
+Path: `/server/message`
+
+Type: `POST`
+
+Body: uuid, token, usid, content
+
+```
+var lastUmid = servers[0].messages[servers[0].messages.length - 1].umid;
+                    var date = new Date().getTime();
+
+                    await conn.collection('servers').updateOne({ usid: parseInt(req.body.usid) }, { $push: { messages: {
+
+                        umid: lastUmid + 1,
+                        date: date,
+                        user: user,
+                        content: req.body.content
+
+                    }}});
+
+                    res.json({"Status": "Ok"});
 ```
 
 Result:
