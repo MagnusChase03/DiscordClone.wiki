@@ -139,6 +139,44 @@ Result:
 
 ```
 {
-    "Status": "Ok"
+    "Status": "Ok",
+    "servers": [
+        {
+            "_id": "634b0d11943e78a4463ee0a0",
+            "usid": 0,
+            "name": "rootServer",
+            "owner": 0,
+            "users": [
+                0
+            ]
+        }
+    ]
+}
+```
+
+### Create Server
+
+Path: `/server`
+
+Type: `POST`
+
+Body: uuid, token, name
+
+```
+conn.collection('servers').insertOne({
+                    usid: lastServer[0].usid + 1,
+                    name: req.body.name,
+                    owner: user,
+                    users: [user],
+                    messages: []
+                });
+res.json({ "Stauts": "Ok" });
+```
+
+Result:
+
+```
+{
+    "Stauts": "Ok"
 }
 ```
