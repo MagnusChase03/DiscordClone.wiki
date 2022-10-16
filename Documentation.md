@@ -303,18 +303,18 @@ Body: uuid, token, usid, content
 
 ```
 var lastUmid = servers[0].messages[servers[0].messages.length - 1].umid;
-                    var date = new Date().getTime();
+var date = new Date().getTime();
 
-                    await conn.collection('servers').updateOne({ usid: parseInt(req.body.usid) }, { $push: { messages: {
+await conn.collection('servers').updateOne({ usid: parseInt(req.body.usid) }, { $push: { messages: {
 
-                        umid: lastUmid + 1,
-                        date: date,
-                        user: user,
-                        content: req.body.content
+    umid: lastUmid + 1,
+    date: date,
+    user: user,
+    content: req.body.content
 
-                    }}});
+}}});
 
-                    res.json({"Status": "Ok"});
+res.json({"Status": "Ok"});
 ```
 
 Result:
